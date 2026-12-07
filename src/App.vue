@@ -100,10 +100,10 @@ function rejectHover() {
       </div>
     </div>
 
-    <div
+    <figure
       v-if="clicks === 3"
       ref="flower"
-      class="flower-scene"
+      class="flower-scene content-center gap-2"
       :class="{
         'animate-flower-wave motion-reduce:animate-quiet-reveal': !revealed,
       }"
@@ -112,6 +112,9 @@ function rejectHover() {
       @animationend.self="finishReveal"
     >
       <img src="./assets/amaryllis.svg" alt="A crimson amaryllis in bloom" />
-    </div>
+      <figcaption class="text-sm text-rose-900">
+        Amaryllis flower just for you ❤️
+      </figcaption>
+    </figure>
   </div>
 </template>
