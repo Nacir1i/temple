@@ -1,1 +1,41 @@
 @import "tailwindcss";
+
+@theme {
+  --animate-yes-pulse: yes-pulse 650ms ease-out both;
+  --animate-flower-wave: flower-wave 1100ms cubic-bezier(.43, .05, .3, 1) both;
+  --animate-quiet-pulse: quiet-pulse 240ms ease-out both;
+  --animate-quiet-reveal: quiet-reveal 100ms ease-out both;
+
+  @keyframes yes-pulse {
+    from { transform: scale(1); opacity: .9; }
+    to { transform: scale(1.45, 1.8); opacity: 0; }
+  }
+
+  @keyframes flower-wave {
+    from { clip-path: circle(0 at var(--origin)); }
+    to { clip-path: circle(150vmax at var(--origin)); }
+  }
+
+  @keyframes quiet-pulse {
+    to { opacity: 0; }
+  }
+
+  @keyframes quiet-reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+.flower-scene {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 40%, #fff9e9, #f8e6d7 68%, #ead1c9);
+  outline: none;
+}
+.flower-scene img {
+  width: min(92vw, 78vh);
+  max-height: calc(94dvh - 2rem);
+  object-fit: contain;
+}
