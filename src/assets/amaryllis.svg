@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 600">
+  <defs>
+    <linearGradient id="petal" x1="0" y1="1" x2=".8" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f9d8a4"/><stop offset=".25" stop-color="#f57469"/>
+      <stop offset=".65" stop-color="#c82c47"/><stop offset="1" stop-color="#8c1337"/>
+    </linearGradient>
+    <linearGradient id="leaf"><stop stop-color="#254d3d"/><stop offset=".58" stop-color="#75916a"/><stop offset=".61" stop-color="#436e52"/><stop offset="1" stop-color="#305a46"/></linearGradient>
+    <g id="tepal">
+      <path fill="url(#petal)" stroke="#a93249" stroke-width=".8" d="M0 5C-15-12-48-43-37-76C-33-90-16-94-9-110C1-104 25-108 34-85C47-53 16-17 0 5Z"/>
+      <g fill="none" stroke="#ffb29c" stroke-linecap="round">
+        <path stroke-width="2" d="M0 0Q-7-44-9-98"/>
+        <path opacity=".55" d="M-3-9Q-27-53-23-83M3-12Q18-56 16-89M-4-17Q-17-52-15-89"/>
+      </g>
+    </g>
+    <g id="bloom">
+      <use xlink:href="#tepal" transform="rotate(-12)"/><use xlink:href="#tepal" transform="rotate(108)"/><use xlink:href="#tepal" transform="rotate(228)"/>
+      <use xlink:href="#tepal" transform="rotate(48)"/><use xlink:href="#tepal" transform="rotate(168)"/><use xlink:href="#tepal" transform="rotate(288)"/>
+      <g fill="none" stroke="#ffcf9d" stroke-width="2" stroke-linecap="round">
+        <path d="M0 2Q11 16 40 3M0 2Q19 25 45 14M0 2Q9 29 36 25M0 2Q12 9 32-4M0 2Q4 22 27 30"/>
+      </g>
+      <g fill="#e6a333">
+        <ellipse cx="41" cy="2" rx="5" ry="2"/><ellipse cx="46" cy="13" rx="5" ry="2"/><ellipse cx="37" cy="24" rx="5" ry="2"/><ellipse cx="33" cy="-5" rx="5" ry="2"/><ellipse cx="28" cy="29" rx="5" ry="2"/>
+      </g>
+    </g>
+  </defs>
+  <g fill="url(#leaf)">
+    <path d="M225 570Q213 369 242 226L254 225Q232 399 235 570Z"/>
+    <path d="M226 569Q158 488 121 332Q165 388 233 569Z"/>
+    <path d="M233 569Q256 428 352 350Q295 432 239 569Z"/>
+    <path d="M230 569Q196 465 201 394Q226 464 235 569Z"/>
+    <path d="M243 246Q231 199 171 166Q235 183 251 231Q269 198 318 191Q278 210 251 249Z"/>
+    <path d="M247 231Q235 201 256 145Q249 198 252 227Z"/>
+  </g>
+  <use xlink:href="#bloom" transform="translate(257 146) rotate(-22) scale(.68 .82)"/>
+  <use xlink:href="#bloom" transform="translate(157 180) rotate(-34) scale(.81 .91)"/>
+  <use xlink:href="#bloom" transform="translate(307 218) rotate(13) scale(1.04 .98)"/>
+</svg>
