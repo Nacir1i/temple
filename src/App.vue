@@ -5,14 +5,7 @@ import {
   TransitionPresets,
   useElementBounding,
 } from "@vueuse/core";
-import { computed, ref, shallowRef, useTemplateRef } from "vue";
-
-type Step = "FIRST" | "SECOND";
-
-const STEP_MAP: Record<number, Step> = {
-  1: "FIRST",
-  2: "SECOND",
-};
+import { nextTick, ref, shallowRef, useTemplateRef } from "vue";
 
 const duration = 300;
 
@@ -22,27 +15,28 @@ const offset = useTransition(targetOffset, {
   transition: TransitionPresets.easeOutExpo,
 });
 
-const currentStepIndex = ref(1);
-const currentStep = computed(() => {
-  return STEP_MAP[currentStepIndex.value];
-});
+const clicks = ref(0);
+const revealed = ref(false);
+const flower = useTemplateRef("flower");
+const waveOrigin = ref("50% 50%");
 
 const page = useTemplateRef("page");
 const noButton = useTemplateRef("noButton");
 const pageBounds = useElementBounding(page);
 const noButtonBounds = useElementBounding(noButton);
 
-function nextStep() {
-  const keys = Object.keys(STEP_MAP).map((stringNumber) =>
-    parseInt(stringNumber),
-  );
+function accept(event: MouseEvent) {
+  if (clicks.value >= 3 || !(event.currentTarget instanceof HTMLButtonElement))
+    return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  waveOrigin.value = `${rect.left + rect.width / 2}px ${rect.top + rect.height / 2}px`;
+  clicks.value++;
+}
 
-  const sortedKeys = keys.sort((a, b) => b - a);
-  const biggestIndex = sortedKeys.at(0);
-
-  if (biggestIndex && currentStepIndex.value === biggestIndex) return;
-
-  currentStepIndex.value += 1;
+async function finishReveal() {
+  revealed.value = true;
+  await nextTick();
+  flower.value?.focus();
 }
 
 function clamp(value: number, min: number, max: number) {
@@ -73,7 +67,8 @@ function rejectHover() {
     class="w-screen h-screen flex justify-center items-center bg-pink-200"
   >
     <div
-      v-if="currentStep === 'FIRST'"
+      v-if="!revealed"
+      :inert="clicks === 3"
       class="flex gap-4 bg-pink-300 rounded-lg border border-pink-600 p-3 flex-col"
     >
       <p>Hello Salma ❤️</p>
@@ -82,9 +77,15 @@ function rejectHover() {
 
       <div class="flex gap-4 flex-1">
         <button
-          class="p-1 bg-green-300 rounded-lg border border-green-700"
-          @click="nextStep"
+          class="relative p-1 bg-green-300 rounded-lg border border-green-700"
+          @click="accept"
         >
+          <span
+            v-if="clicks"
+            :key="clicks"
+            class="pointer-events-none absolute -inset-px rounded-[inherit] border-2 border-[#be185d] animate-yes-pulse motion-reduce:animate-quiet-pulse"
+            aria-hidden="true"
+          ></span>
           Yes, indeed
         </button>
         <button
@@ -99,10 +100,18 @@ function rejectHover() {
       </div>
     </div>
 
-    <img
-      v-if="currentStep === 'SECOND'"
-      src="https://media.tenor.com/Y2l2BhDU_6sAAAAi/silly-kitties-sillykitties.gif"
-      alt="damnright"
-    />
+    <div
+      v-if="clicks === 3"
+      ref="flower"
+      class="flower-scene"
+      :class="{
+        'animate-flower-wave motion-reduce:animate-quiet-reveal': !revealed,
+      }"
+      :style="{ '--origin': waveOrigin }"
+      tabindex="-1"
+      @animationend.self="finishReveal"
+    >
+      <img src="./assets/amaryllis.svg" alt="A crimson amaryllis in bloom" />
+    </div>
   </div>
 </template>
