@@ -36,5 +36,6 @@
 }
 .flower-scene img {
   width: min(92vw, 78vh);
-  max-height: 94dvh;
+  max-height: calc(94dvh - 2rem);
+  object-fit: contain;
 }
